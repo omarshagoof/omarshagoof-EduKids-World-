@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="Quiz.html">
+  <title>Science - Intermediate Test</title>
+  <style>
+    :root {
+      --primary: #e0e7ef;
+      --accent: #19839e;
+      --text: #2e3440;
+      --highlight: #a3be8c;
+      --white: #fff;
+      --line: #d8dee9;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--primary);
+      padding: 20px;
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .question {
+      background: var(--white);
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 2px solid var(--line);
+    }
+
+    .options input {
+      margin: 5px;
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: var(--white);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background: var(--highlight);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Science - Intermediate Test</h1>
+
+  <form id="quizForm">
+    <div class="question">
+      <h3>1. What gas do plants release during photosynthesis?</h3>
+      <div class="options">
+        <input type="radio" name="q1" value="Oxygen"> Oxygen<br>
+        <input type="radio" name="q1" value="Carbon Dioxide"> Carbon Dioxide<br>
+        <input type="radio" name="q1" value="Nitrogen"> Nitrogen<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>2. What part of the cell contains DNA?</h3>
+      <div class="options">
+        <input type="radio" name="q2" value="Nucleus"> Nucleus<br>
+        <input type="radio" name="q2" value="Mitochondria"> Mitochondria<br>
+        <input type="radio" name="q2" value="Cytoplasm"> Cytoplasm<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>3. What is the chemical symbol for Sodium?</h3>
+      <div class="options">
+        <input type="radio" name="q3" value="Na"> Na<br>
+        <input type="radio" name="q3" value="S"> S<br>
+        <input type="radio" name="q3" value="So"> So<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>4. Which organ is responsible for filtering blood in humans?</h3>
+      <div class="options">
+        <input type="radio" name="q4" value="Kidneys"> Kidneys<br>
+        <input type="radio" name="q4" value="Liver"> Liver<br>
+        <input type="radio" name="q4" value="Heart"> Heart<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>5. Which force pulls objects toward the Earth?</h3>
+      <div class="options">
+        <input type="radio" name="q5" value="Gravity"> Gravity<br>
+        <input type="radio" name="q5" value="Magnetism"> Magnetism<br>
+        <input type="radio" name="q5" value="Friction"> Friction<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>6. Which is a renewable source of energy?</h3>
+      <div class="options">
+        <input type="radio" name="q6" value="Solar energy"> Solar energy<br>
+        <input type="radio" name="q6" value="Coal"> Coal<br>
+        <input type="radio" name="q6" value="Oil"> Oil<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>7. What is the boiling point of water at sea level?</h3>
+      <div class="options">
+        <input type="radio" name="q7" value="100°C"> 100°C<br>
+        <input type="radio" name="q7" value="90°C"> 90°C<br>
+        <input type="radio" name="q7" value="80°C"> 80°C<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>8. Which planet is known as the Red Planet?</h3>
+      <div class="options">
+        <input type="radio" name="q8" value="Mars"> Mars<br>
+        <input type="radio" name="q8" value="Venus"> Venus<br>
+        <input type="radio" name="q8" value="Mercury"> Mercury<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>9. Which human body system includes the brain and spinal cord?</h3>
+      <div class="options">
+        <input type="radio" name="q9" value="Nervous system"> Nervous system<br>
+        <input type="radio" name="q9" value="Digestive system"> Digestive system<br>
+        <input type="radio" name="q9" value="Respiratory system"> Respiratory system<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>10. What is the pH level of pure water?</h3>
+      <div class="options">
+        <input type="radio" name="q10" value="7"> 7<br>
+        <input type="radio" name="q10" value="5"> 5<br>
+        <input type="radio" name="q10" value="9"> 9<br>
+      </div>
+    </div>
+
+    <button type="button" class="submit-btn" onclick="calculateScore()">Submit</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateScore() {
+      const answers = {
+        q1: "Oxygen",
+        q2: "Nucleus",
+        q3: "Na",
+        q4: "Kidneys",
+        q5: "Gravity",
+        q6: "Solar energy",
+        q7: "100°C",
+        q8: "Mars",
+        q9: "Nervous system",
+        q10: "7"
+      };
+
+      let score = 0;
+      for (let i = 1; i <= 10; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value === answers[`q${i}`]) {
+          score++;
+        }
+      }
+
+      document.getElementById("result").textContent = `You got ${score} out of 10 correct.`;
+    }
+  </script>
+</body>
+</html>

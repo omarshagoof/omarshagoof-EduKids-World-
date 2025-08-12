@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="Quiz.html">
+  <title>Science - Advanced Test</title>
+  <style>
+    :root {
+      --primary: #e0e7ef;
+      --accent: #19839e;
+      --text: #2e3440;
+      --highlight: #a3be8c;
+      --white: #fff;
+      --line: #d8dee9;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--primary);
+      padding: 20px;
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .question {
+      background: var(--white);
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 2px solid var(--line);
+    }
+
+    .options input {
+      margin: 5px;
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: var(--white);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background: var(--highlight);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Science - Advanced Test</h1>
+
+  <form id="quizForm">
+    <div class="question">
+      <h3>1. What is the second law of thermodynamics?</h3>
+      <div class="options">
+        <input type="radio" name="q1" value="Energy cannot be created or destroyed"> Energy cannot be created or destroyed<br>
+        <input type="radio" name="q1" value="Heat naturally flows from cold to hot"> Heat naturally flows from cold to hot<br>
+        <input type="radio" name="q1" value="Energy increases with time"> Energy increases with time<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>2. Which particle has a negative charge?</h3>
+      <div class="options">
+        <input type="radio" name="q2" value="Electron"> Electron<br>
+        <input type="radio" name="q2" value="Proton"> Proton<br>
+        <input type="radio" name="q2" value="Neutron"> Neutron<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>3. Who discovered the structure of DNA?</h3>
+      <div class="options">
+        <input type="radio" name="q3" value="Watson and Crick"> Watson and Crick<br>
+        <input type="radio" name="q3" value="Mendel"> Mendel<br>
+        <input type="radio" name="q3" value="Darwin"> Darwin<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>4. What is the unit of force?</h3>
+      <div class="options">
+        <input type="radio" name="q4" value="Joule"> Joule<br>
+        <input type="radio" name="q4" value="Newton"> Newton<br>
+        <input type="radio" name="q4" value="Pascal"> Pascal<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>5. What type of bond involves the sharing of electrons?</h3>
+      <div class="options">
+        <input type="radio" name="q5" value="Ionic bond"> Ionic bond<br>
+        <input type="radio" name="q5" value="Covalent bond"> Covalent bond<br>
+        <input type="radio" name="q5" value="Metallic bond"> Metallic bond<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>6. What is the main function of mitochondria?</h3>
+      <div class="options">
+        <input type="radio" name="q6" value="Protein synthesis"> Protein synthesis<br>
+        <input type="radio" name="q6" value="Energy production"> Energy production<br>
+        <input type="radio" name="q6" value="Cell division"> Cell division<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>7. Which planet has the most moons in our solar system?</h3>
+      <div class="options">
+        <input type="radio" name="q7" value="Saturn"> Saturn<br>
+        <input type="radio" name="q7" value="Jupiter"> Jupiter<br>
+        <input type="radio" name="q7" value="Mars"> Mars<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>8. What is the atomic number of Carbon?</h3>
+      <div class="options">
+        <input type="radio" name="q8" value="6"> 6<br>
+        <input type="radio" name="q8" value="8"> 8<br>
+        <input type="radio" name="q8" value="12"> 12<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>9. What is the most abundant gas in Earth's atmosphere?</h3>
+      <div class="options">
+        <input type="radio" name="q9" value="Oxygen"> Oxygen<br>
+        <input type="radio" name="q9" value="Nitrogen"> Nitrogen<br>
+        <input type="radio" name="q9" value="Carbon Dioxide"> Carbon Dioxide<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>10. What is the name of the largest known volcano in the solar system?</h3>
+      <div class="options">
+        <input type="radio" name="q10" value="Olympus Mons"> Olympus Mons<br>
+        <input type="radio" name="q10" value="Mount Everest"> Mount Everest<br>
+        <input type="radio" name="q10" value="Mount St. Helens"> Mount St. Helens<br>
+      </div>
+    </div>
+
+    <button type="button" class="submit-btn" onclick="calculateScore()">Submit</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateScore() {
+      const answers = {
+        q1: "Heat naturally flows from cold to hot",
+        q2: "Electron",
+        q3: "Watson and Crick",
+        q4: "Newton",
+        q5: "Covalent bond",
+        q6: "Energy production",
+        q7: "Jupiter",
+        q8: "6",
+        q9: "Nitrogen",
+        q10: "Olympus Mons"
+      };
+
+      let score = 0;
+      for (let i = 1; i <= 10; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value === answers[`q${i}`]) {
+          score++;
+        }
+      }
+
+      document.getElementById("result").textContent = `You got ${score} out of 10 correct.`;
+    }
+  </script>
+</body>
+</html>

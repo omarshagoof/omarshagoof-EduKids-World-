@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduKids Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e0e7ef;
+      --secondary: #b3c2d6;
+      --accent: #19839e;
+      --highlight: #a3be8c;
+      --text: #2e3440;
+      --white: #fff;
+      --line: #d8dee9;
+    }
+    body {
+      font-family: 'Comic Neue', cursive;
+      background: var(--primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-container {
+      background-color: var(--white);
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      border: 2px solid var(--line);
+    }
+    .login-container h2 {
+      color: var(--accent);
+    }
+    input[type="email"],
+    input[type="password"] {
+      width: 375px;
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid var(--secondary);
+      border-radius: 20px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--accent);
+      color: var(--white);
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: var(--highlight);
+    }
+    .links {
+      margin: 15px 0;
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid var(--secondary);
+      border-radius: 20px;
+      cursor: pointer;
+      background-color: var(--primary);
+      color: var(--text);
+      transition: background-color 0.3s;
+    }
+    .social-btn:hover {
+      background-color: var(--highlight);
+      color: var(--white);
+    }
+    .social-btn img {
+      height: 20px;
+    }
+    .or-divider {
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+    }
+    .or-divider hr {
+      flex: 1;
+      border: none;
+      height: 1px;
+      background: var(--line);
+    }
+    .or-divider span {
+      margin: 0 10px;
+      color: var(--text);
+    }
+
+    /* body {
+      background: linear-gradient(to bottom, var(--accent), var(--highlight));
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      width: 100%;
+      height: 200px;
+      background: var(--primary);
+      opacity: 0.6;
+      border-radius: 50%;
+      animation: waveAnimation 4s infinite linear alternate;
+    }
+
+    .wave1 {
+      bottom: 0;
+      animation-delay: 0s;
+      background: var(--primary);
+    }
+
+    .wave2 {
+      bottom: -20px;
+      animation-delay: 1s;
+      background: var(--secondary);
+    }
+
+    .wave3 {
+      bottom: -40px;
+      animation-delay: 2s;
+      background: var(--line);
+    }
+
+    @keyframes waveAnimation {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-30px) rotate(5deg);
+      }
+/* } */
+  </style>
+</head>
+<body>
+  <div id="login-container" class="login-container">
+    <h2>Welcome back to EduKids!</h2>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Email address" required />
+      <input id="password" type="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <div class="links">
+        <a href="#">Forgot password?</a> | <a href="#">Create an account</a>
+      </div>
+    </form>
+    <div class="or-divider">
+      <hr><span>OR</span><hr>
+    </div>
+    <div class="social-btn" onclick="signInWithGoogle()">
+      <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google" />
+      Continue with Google
+    </div>
+    <div class="social-btn">
+      <img src="https://img.icons8.com/ios-filled/50/mac-os.png" alt="Apple" />
+      Continue with Apple
+    </div>
+  </div>
+
+  <!-- <div class="wave wave1"></div>
+  <div class="wave wave2"></div>
+  <div class="wave wave3"></div> -->
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="Quiz.html">
+  <title>Science - Beginner Test</title>
+  <style>
+    :root {
+      --primary: #e0e7ef;
+      --accent: #19839e;
+      --text: #2e3440;
+      --highlight: #a3be8c;
+      --white: #fff;
+      --line: #d8dee9;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--primary);
+      padding: 20px;
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .question {
+      background: var(--white);
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 2px solid var(--line);
+    }
+
+    .options input {
+      margin: 5px;
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: var(--white);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background: var(--highlight);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Science - Beginner Test</h1>
+
+  <form id="quizForm">
+    <div class="question">
+      <h3>1. What planet do we live on?</h3>
+      <div class="options">
+        <input type="radio" name="q1" value="Earth"> Earth<br>
+        <input type="radio" name="q1" value="Mars"> Mars<br>
+        <input type="radio" name="q1" value="Jupiter"> Jupiter<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>2. What do plants need to make food?</h3>
+      <div class="options">
+        <input type="radio" name="q2" value="Sunlight"> Sunlight<br>
+        <input type="radio" name="q2" value="Milk"> Milk<br>
+        <input type="radio" name="q2" value="Juice"> Juice<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>3. What do humans breathe in?</h3>
+      <div class="options">
+        <input type="radio" name="q3" value="Oxygen"> Oxygen<br>
+        <input type="radio" name="q3" value="Carbon Dioxide"> Carbon Dioxide<br>
+        <input type="radio" name="q3" value="Nitrogen"> Nitrogen<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>4. Which is the largest organ in the human body?</h3>
+      <div class="options">
+        <input type="radio" name="q4" value="Heart"> Heart<br>
+        <input type="radio" name="q4" value="Skin"> Skin<br>
+        <input type="radio" name="q4" value="Liver"> Liver<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>5. Which of these is not a solid?</h3>
+      <div class="options">
+        <input type="radio" name="q5" value="Water"> Water<br>
+        <input type="radio" name="q5" value="Rock"> Rock<br>
+        <input type="radio" name="q5" value="Wood"> Wood<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>6. What is H2O commonly known as?</h3>
+      <div class="options">
+        <input type="radio" name="q6" value="Water"> Water<br>
+        <input type="radio" name="q6" value="Salt"> Salt<br>
+        <input type="radio" name="q6" value="Sugar"> Sugar<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>7. Which one is a gas?</h3>
+      <div class="options">
+        <input type="radio" name="q7" value="Air"> Air<br>
+        <input type="radio" name="q7" value="Ice"> Ice<br>
+        <input type="radio" name="q7" value="Sand"> Sand<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>8. What part of the plant absorbs water?</h3>
+      <div class="options">
+        <input type="radio" name="q8" value="Roots"> Roots<br>
+        <input type="radio" name="q8" value="Leaves"> Leaves<br>
+        <input type="radio" name="q8" value="Flowers"> Flowers<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>9. What is the Sun?</h3>
+      <div class="options">
+        <input type="radio" name="q9" value="A star"> A star<br>
+        <input type="radio" name="q9" value="A planet"> A planet<br>
+        <input type="radio" name="q9" value="A moon"> A moon<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>10. Which sense helps us to see?</h3>
+      <div class="options">
+        <input type="radio" name="q10" value="Sight"> Sight<br>
+        <input type="radio" name="q10" value="Hearing"> Hearing<br>
+        <input type="radio" name="q10" value="Taste"> Taste<br>
+      </div>
+    </div>
+
+    <button type="button" class="submit-btn" onclick="calculateScore()">Submit</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateScore() {
+      const answers = {
+        q1: "Earth",
+        q2: "Sunlight",
+        q3: "Oxygen",
+        q4: "Skin",
+        q5: "Water",
+        q6: "Water",
+        q7: "Air",
+        q8: "Roots",
+        q9: "A star",
+        q10: "Sight"
+      };
+
+      let score = 0;
+      for (let i = 1; i <= 10; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value === answers[`q${i}`]) {
+          score++;
+        }
+      }
+
+      document.getElementById("result").textContent = `You got ${score} out of 10 correct.`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Education Resources</title>
+<style>
+    :root {
+        --primary: #e0e7ef;
+        --secondary: #b3c2d6;
+        --accent: #19839e;
+        --highlight: #a3be8c;
+        --text: #2e3440;
+        --white: #fff;
+        --line: #d8dee9;
+        --sidebar-bg: #e6ecf3;
+        --card-bg: #fff;
+        --border-color: #b3c2d6;
+        --diamond: #19839e;
+        --science: #43a047;
+        --english: #fb8c00;
+        --shadow: 0 4px 16px #19839e22;
+        --text-main: #2e3440;
+        --text-muted: #19839e99;
+        --primary-bg: #e0e7ef;
+    }
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', 'Arial', sans-serif;
+    }
+    body {
+        display: flex;
+        background-color: var(--primary-bg);
+        padding: 32px;
+        color: var(--text-main);
+        font-size: 1.15rem;
+        min-height: 100vh;
+    }
+    .sidebar {
+        width: 270px;
+        padding: 32px 24px 32px 24px;
+        background: var(--sidebar-bg);
+        border-radius: 18px;
+        min-height: 100vh;
+        box-shadow: 0 2px 16px #19839e11;
+        margin-right: 32px;
+    }
+    .sidebar h3 {
+        margin-top: 0;
+        margin-bottom: 24px;
+        color: var(--diamond);
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+        font-weight: 700;
+    }
+    .sidebar label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+        color: var(--text-main);
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: color 0.2s;
+        border-radius: 6px;
+        padding: 6px 8px;
+    }
+    .sidebar label:hover {
+        background: #d8dee9;
+        color: var(--accent);
+    }
+    .main {
+        flex: 1;
+        padding: 24px 0;
+    }
+    .main h1 {
+        font-size: 2.2rem;
+        margin-bottom: 12px;
+        color: var(--diamond);
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+    .main p {
+        color: var(--text-muted);
+        margin-bottom: 28px;
+        font-size: 1.15rem;
+        font-weight: 500;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 28px;
+    }
+    .card {
+        background-color: var(--card-bg);
+        border: 2.5px solid var(--border-color);
+        border-radius: 16px;
+        padding: 18px 14px 16px 14px;
+        text-align: center;
+        position: relative;
+        transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+        box-shadow: var(--shadow);
+        min-height: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .card:hover {
+        box-shadow: 0 8px 32px #19839e33;
+        border-color: var(--accent);
+        transform: translateY(-4px) scale(1.025);
+    }
+    .card[data-type="Diamond"] {
+        border-color: var(--diamond);
+        box-shadow: 0 2px 12px #19839e22;
+    }
+    .card[data-type="Science"] {
+        border-color: var(--science);
+        box-shadow: 0 2px 12px #43a04722;
+    }
+    .card[data-type="English"] {
+        border-color: var(--english);
+        box-shadow: 0 2px 12px #fb8c0022;
+    }
+    .card-shape {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        margin: 0 auto 12px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: white;
+        font-size: 2rem;
+        box-shadow: 0 2px 8px #19839e22;
+    }
+    .card[data-type="Diamond"] .card-shape {
+        background: var(--diamond);
+    }
+    .card[data-type="Science"] .card-shape {
+        background: var(--science);
+    }
+    .card[data-type="English"] .card-shape {
+        background: var(--english);
+    }
+    .card img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px #19839e11;
+        min-height: 140px;
+        object-fit: cover;
+    }
+    .card-title {
+        margin-top: 8px;
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 1.18rem;
+        margin-bottom: 4px;
+        letter-spacing: 0.5px;
+    }
+    .card-type {
+        font-size: 1rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-bottom: 4px;
+    }
+    input[type="checkbox"] {
+        margin-right: 10px;
+        accent-color: var(--diamond);
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        border: 2px solid var(--diamond);
+        transition: border-color 0.2s;
+    }
+    input[type="checkbox"]:focus {
+        outline: 2px solid var(--accent);
+    }
+    @media (max-width: 900px) {
+        .sidebar {
+            width: 100%;
+            min-height: unset;
+            margin-bottom: 24px;
+        }
+        body {
+            flex-direction: column;
+            padding: 12px;
+        }
+        .main {
+            padding: 0;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Subjects</h3>
+        <label id="one"><input type="checkbox" class="subject-filter" value="Diamond" /> Math</label>
+        <label id="one"><input type="checkbox" class="subject-filter" value="English" /> English</label>
+        <label id="one"><input type="checkbox" class="subject-filter" value="Science" /> Science</label>
+    </div>
+    <div class="main">
+        <h1>Worksheets, Educational Games, Printables</h1>
+        <p>18 results</p>
+        <div class="grid">
+            <!-- Diamond cards -->
+            <div class="card" data-type="Diamond">
+                <div class="card-shape">◆</div>
+                <a href="https://www.youtube.com/watch?v=OAHZwo1FgOY" target="_blank">
+                    <img src="img-img/Math/2357880.jpg" alt="Draw to Make 10" />
+                </a>
+                <div class="card-title">Grade 1 - Math</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <div class="card" data-type="Diamond">
+                <div class="card-shape">◆</div>
+                <a href="https://www.youtube.com/watch?v=9vuN3jzVRtA" target="_blank">
+                    <img src="img-img/Math/2423222.jpg" alt="Addition Fun" />
+                </a>
+                <div class="card-title">Grade 2 - Math</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <div class="card" data-type="Diamond">
+                <div class="card-shape">◆</div>
+                <a href="https://www.youtube.com/watch?v=hmBI8JNzPTk" target="_blank">
+                    <img src="img-img/Math/42277.jpg" alt="Number Bonds" />
+                </a>
+                <div class="card-title">Grade 3 - Math</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <!-- New Diamond cards -->
+            <div class="card" data-type="Diamond">
+                <div class="card-shape">◆</div>
+                <a href="https://www.youtube.com/watch?v=6NMdZhh3VOM" target="_blank">
+                    <img src="img-img/Math/43354.jpg" alt="Counting Stars" />
+                </a>
+                <div class="card-title">Grade 4 - Math</div>
+                <div class="card-type">Game</div>
+            </div>
+            <div class="card" data-type="Diamond">
+                <div class="card-shape">◆</div>
+                <a href="https://www.youtube.com/watch?v=qkvnGReNNLI" target="_blank">
+                    <img src="img-img/Math/4542742.jpg" alt="Shape Sort" />
+                </a>
+                <div class="card-title">Grade 5 - Math</div>
+                <div class="card-type">Printable</div>
+            </div>
+            <div class="card" data-type="Diamond">
+                <div class="card-shape">◆</div>
+                <a href="https://www.youtube.com/playlist?list=PLKi4WTp6PRGWg5McSxYODb2Oqvtt8AM5s" target="_blank">
+                    <img src="img-img/Math/v647-nap-41-backtoschool.jpg" alt="Skip Counting" />
+                </a>
+                <div class="card-title">Grade 6 - Math</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <!-- Science cards -->
+            <div class="card" data-type="Science">
+                <div class="card-shape">⚛</div>
+                <a href="https://www.youtube.com/watch?v=yTzSIXUU_ds​" target="_blank">
+                    <img src="img-img/science/02.jpg" alt="Photosynthesis" />
+                </a>
+                <div class="card-title">Grade 1 - Science</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <div class="card" data-type="Science">
+                <div class="card-shape">⚛</div>
+                <a href="https://www.youtube.com/watch?v=C1JXhzgvUIA​​" target="_blank">
+                    <img src="img-img/science/3607741.jpg" alt="Pushes and Pulls" />
+                </a>
+                <div class="card-title">Grade 2 - Science</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <div class="card" data-type="Science">
+                <div class="card-shape">⚛</div>
+                <a href="https://www.youtube.com/watch?v=t4fQ28lkKoQ​"target="_blank">
+                    <img src="img-img/science/3682410.jpg" alt="States of Matter" />
+                </a>
+                <div class="card-title">Grade 3 - Science</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <!-- New Science cards -->
+            <div class="card" data-type="Science">
+                <div class="card-shape">⚛</div>
+                <a href="https://www.youtube.com/watch?v=_wenFS7So2I​​"target="_blank">
+                    <img src="img-img/science/3837569.jpg" alt="Plant Parts" />
+                </a>
+                <div class="card-title">Grade 4 - Science</div>
+                <div class="card-type">Printable</div>
+            </div>
+            <div class="card" data-type="Science">
+                <div class="card-shape">⚛</div>
+                <a href="https://www.youtube.com/playlist?list=PLQcnqZlFrrTimmAGOqvQ1oj2H50SMloX5​​"target="_blank">
+                    <img src="img-img/science/7874101.jpg" alt="Animal Homes" />
+                </a>
+                <div class="card-title">Grade 5 - Science</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <div class="card" data-type="Science">
+                <div class="card-shape">⚛</div>
+                <a href="https://www.youtube.com/watch?v=jXmZc2dvJgQ​"target="_blank">
+                    <img src="img-img/science/mqkn_tw96_230323.jpg" alt="Weather Chart" />
+                </a>
+                <div class="card-title">Grade 6 - Science</div>
+                <div class="card-type">Game</div>
+            </div>
+            <!-- English cards -->
+            <div class="card" data-type="English">
+                <div class="card-shape">✎</div>
+                <a href="https://www.youtube.com/watch?v=4ncLB3JPy_w" target="_blank">
+                    <img src="img-img/English/6101120.jpg" alt="Rhyming Words" />
+                </a>
+                <div class="card-title">1. Grammar Tips – Basic English Grammar for Kids</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <div class="card" data-type="English">
+                <div class="card-shape">✎</div>
+                <a href="https://www.youtube.com/watch?v=7HUW_aukApo" target="_blank">
+                    <img src="img-img/English/7494959.jpg" alt="Reading Comprehension" />
+                </a>
+                <div class="card-title">2. Learn English for Kids – Useful Phrases for Beginners</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <div class="card" data-type="English">
+                <div class="card-shape">✎</div>
+                <a href="https://www.youtube.com/playlist?list=PLYBMsCAZhkhDkQbRutloduUHh5c6S2bxE" target="_blank">
+                    <img src="img-img/English/7498253.jpg" alt="Grammar Basics" />
+                </a>
+                <div class="card-title">3. Grade 1: Language</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+            <!-- New English cards -->
+            <div class="card" data-type="English">
+                <div class="card-shape">✎</div>
+                <a href="https://www.youtube.com/watch?v=w_ysxZqQoXg" target="_blank">
+                    <img src="img-img/English/7499800.jpg" alt="Alphabet Match" />
+                </a>
+                <div class="card-title">4. Basic English Conversation Practice for ids</div>
+                <div class="card-type">Game</div>
+            </div>
+            <div class="card" data-type="English">
+                <div class="card-shape">✎</div>
+                <a href="https://www.youtube.com/watch?v=kr0jyEFkC9c" target="_blank">
+                    <img src="img-img/English/7503009.jpg" alt="Sight Words" />
+                </a>
+                <div class="card-title">5. Learn English Through Story Level 1 – Graded Rading</div>
+                <div class="card-type">Printable</div>
+            </div>
+            <div class="card" data-type="English">
+                <div class="card-shape">✎</div>
+                <a href="https://www.youtube.com/watch?v=uPBAF2rocO8" target="_blank">
+                    <img src="img-img/English/7515510.jpg" alt="Story Sequencing" />
+                </a>
+                <div class="card-title">6. Grade 6 Level 1 – Practice Reading | Basic Englih Words</div>
+                <div class="card-type">Worksheet</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Filtering logic
+        const checkboxes = document.querySelectorAll('.subject-filter');
+        const cards = document.querySelectorAll('.card');
+
+        function filterCards() {
+            const checked = Array.from(checkboxes)
+                .filter(cb => cb.checked)
+                .map(cb => cb.value);
+
+            cards.forEach(card => {
+                if (checked.length === 0 || checked.includes(card.dataset.type)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', filterCards));
+    </script>
+</body>
+</html>

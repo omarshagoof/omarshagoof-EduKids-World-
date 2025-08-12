@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="Quiz.html">
+  <title>English - Advanced Test</title>
+  <style>
+    :root {
+      --primary: #e0e7ef;
+      --accent: #19839e;
+      --text: #2e3440;
+      --highlight: #a3be8c;
+      --white: #fff;
+      --line: #d8dee9;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--primary);
+      padding: 20px;
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .question {
+      background: var(--white);
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 2px solid var(--line);
+    }
+
+    .options input {
+      margin: 5px;
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: var(--white);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background: var(--highlight);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>English - Advanced Test</h1>
+
+  <form id="quizForm">
+    <div class="question">
+      <h3>1. Choose the sentence with correct punctuation:</h3>
+      <div class="options">
+        <input type="radio" name="q1" value="Despite the rain, they went for a walk."> Despite the rain, they went for a walk.<br>
+        <input type="radio" name="q1" value="Despite the rain; they went for a walk."> Despite the rain; they went for a walk.<br>
+        <input type="radio" name="q1" value="Despite the rain they, went for a walk."> Despite the rain they, went for a walk.<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>2. Which word is a gerund?</h3>
+      <div class="options">
+        <input type="radio" name="q2" value="running"> running<br>
+        <input type="radio" name="q2" value="run"> run<br>
+        <input type="radio" name="q2" value="ran"> ran<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>3. Identify the subjunctive mood:</h3>
+      <div class="options">
+        <input type="radio" name="q3" value="If I were you, I would study more."> If I were you, I would study more.<br>
+        <input type="radio" name="q3" value="I was tired after class."> I was tired after class.<br>
+        <input type="radio" name="q3" value="He is a student."> He is a student.<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>4. What does the idiom "break the ice" mean?</h3>
+      <div class="options">
+        <input type="radio" name="q4" value="to start a conversation"> to start a conversation<br>
+        <input type="radio" name="q4" value="to cool down a drink"> to cool down a drink<br>
+        <input type="radio" name="q4" value="to make someone angry"> to make someone angry<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>5. Which sentence uses a complex structure?</h3>
+      <div class="options">
+        <input type="radio" name="q5" value="Although he was tired, he finished his work."> Although he was tired, he finished his work.<br>
+        <input type="radio" name="q5" value="He is tired. He finished his work."> He is tired. He finished his work.<br>
+        <input type="radio" name="q5" value="He was tired and finished his work."> He was tired and finished his work.<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>6. Choose the correct use of the word “whom”:</h3>
+      <div class="options">
+        <input type="radio" name="q6" value="To whom did you speak?"> To whom did you speak?<br>
+        <input type="radio" name="q6" value="Whom is going to the party?"> Whom is going to the party?<br>
+        <input type="radio" name="q6" value="Whom was late to class?"> Whom was late to class?<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>7. What type of clause is: “...because he was late”?</h3>
+      <div class="options">
+        <input type="radio" name="q7" value="dependent"> dependent<br>
+        <input type="radio" name="q7" value="independent"> independent<br>
+        <input type="radio" name="q7" value="main"> main<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>8. Choose the correct word: “She has a ___ understanding of the issue.”</h3>
+      <div class="options">
+        <input type="radio" name="q8" value="profound"> profound<br>
+        <input type="radio" name="q8" value="profund"> profund<br>
+        <input type="radio" name="q8" value="deeply"> deeply<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>9. What is the correct indirect speech for: “He said, ‘I have finished.’”</h3>
+      <div class="options">
+        <input type="radio" name="q9" value="He said that he had finished."> He said that he had finished.<br>
+        <input type="radio" name="q9" value="He says he has finished."> He says he has finished.<br>
+        <input type="radio" name="q9" value="He told that he finished."> He told that he finished.<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>10. Identify the nominalization:</h3>
+      <div class="options">
+        <input type="radio" name="q10" value="development"> development<br>
+        <input type="radio" name="q10" value="develop"> develop<br>
+        <input type="radio" name="q10" value="developed"> developed<br>
+      </div>
+    </div>
+
+    <button type="button" class="submit-btn" onclick="calculateScore()">Submit</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateScore() {
+      const answers = {
+        q1: "Despite the rain, they went for a walk.",
+        q2: "running",
+        q3: "If I were you, I would study more.",
+        q4: "to start a conversation",
+        q5: "Although he was tired, he finished his work.",
+        q6: "To whom did you speak?",
+        q7: "dependent",
+        q8: "profound",
+        q9: "He said that he had finished.",
+        q10: "development"
+      };
+
+      let score = 0;
+      for (let i = 1; i <= 10; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value === answers[`q${i}`]) {
+          score++;
+        }
+      }
+
+      document.getElementById("result").textContent = `You got ${score} out of 10 correct.`;
+    }
+  </script>
+</body>
+</html>

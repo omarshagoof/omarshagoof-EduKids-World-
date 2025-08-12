@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="Quiz.html">
+  <title>English - Intermediate Test</title>
+  <style>
+    :root {
+      --primary: #e0e7ef;
+      --accent: #19839e;
+      --text: #2e3440;
+      --highlight: #a3be8c;
+      --white: #fff;
+      --line: #d8dee9;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--primary);
+      padding: 20px;
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .question {
+      background: var(--white);
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 2px solid var(--line);
+    }
+
+    .options input {
+      margin: 5px;
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: var(--white);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background: var(--highlight);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>English - Intermediate Test</h1>
+
+  <form id="quizForm">
+    <div class="question">
+      <h3>1. Choose the correct sentence:</h3>
+      <div class="options">
+        <input type="radio" name="q1" value="She has been working all day."> She has been working all day.<br>
+        <input type="radio" name="q1" value="She working been has all day."> She working been has all day.<br>
+        <input type="radio" name="q1" value="She has working been all day."> She has working been all day.<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>2. What’s the synonym of “intelligent”?</h3>
+      <div class="options">
+        <input type="radio" name="q2" value="clever"> clever<br>
+        <input type="radio" name="q2" value="strong"> strong<br>
+        <input type="radio" name="q2" value="tall"> tall<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>3. Which is a correct question tag: "You’re coming, ___?"</h3>
+      <div class="options">
+        <input type="radio" name="q3" value="aren’t you"> aren’t you<br>
+        <input type="radio" name="q3" value="isn’t it"> isn’t it<br>
+        <input type="radio" name="q3" value="don’t you"> don’t you<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>4. Which tense is used in: “He had finished before I arrived.”?</h3>
+      <div class="options">
+        <input type="radio" name="q4" value="past perfect"> past perfect<br>
+        <input type="radio" name="q4" value="present perfect"> present perfect<br>
+        <input type="radio" name="q4" value="past simple"> past simple<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>5. Find the correct passive form: "They built the house in 2010."</h3>
+      <div class="options">
+        <input type="radio" name="q5" value="The house was built in 2010."> The house was built in 2010.<br>
+        <input type="radio" name="q5" value="The house is built in 2010."> The house is built in 2010.<br>
+        <input type="radio" name="q5" value="The house has built in 2010."> The house has built in 2010.<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>6. “I enjoy ___ music.”</h3>
+      <div class="options">
+        <input type="radio" name="q6" value="listening to"> listening to<br>
+        <input type="radio" name="q6" value="to listen"> to listen<br>
+        <input type="radio" name="q6" value="listen"> listen<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>7. What’s the opposite of “generous”?</h3>
+      <div class="options">
+        <input type="radio" name="q7" value="stingy"> stingy<br>
+        <input type="radio" name="q7" value="friendly"> friendly<br>
+        <input type="radio" name="q7" value="brave"> brave<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>8. Which is a relative pronoun?</h3>
+      <div class="options">
+        <input type="radio" name="q8" value="which"> which<br>
+        <input type="radio" name="q8" value="because"> because<br>
+        <input type="radio" name="q8" value="although"> although<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>9. Choose the correct form: “If I ___ you, I would study harder.”</h3>
+      <div class="options">
+        <input type="radio" name="q9" value="were"> were<br>
+        <input type="radio" name="q9" value="was"> was<br>
+        <input type="radio" name="q9" value="am"> am<br>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>10. What is a phrasal verb?</h3>
+      <div class="options">
+        <input type="radio" name="q10" value="give up"> give up<br>
+        <input type="radio" name="q10" value="giving"> giving<br>
+        <input type="radio" name="q10" value="give"> give<br>
+      </div>
+    </div>
+
+    <button type="button" class="submit-btn" onclick="calculateScore()">Submit</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateScore() {
+      const answers = {
+        q1: "She has been working all day.",
+        q2: "clever",
+        q3: "aren’t you",
+        q4: "past perfect",
+        q5: "The house was built in 2010.",
+        q6: "listening to",
+        q7: "stingy",
+        q8: "which",
+        q9: "were",
+        q10: "give up"
+      };
+
+      let score = 0;
+      for (let i = 1; i <= 10; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value === answers[`q${i}`]) {
+          score++;
+        }
+      }
+
+      document.getElementById("result").textContent = `You got ${score} out of 10 correct.`;
+    }
+  </script>
+</body>
+</html>
